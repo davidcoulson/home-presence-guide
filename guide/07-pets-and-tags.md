@@ -9,7 +9,7 @@
 ## You'll need
 
 - One tag per pet, small and light enough for the collar.
-- A holder that fixes the tag to the collar. The one used here is a [silicone Tile Sticker collar holder](https://www.amazon.com/dp/B0DNBBXNS7) (a 2-pack, in a few colours); the Holy-IoT fits inside it.
+- A holder that fixes the tag to the collar. The one used here is a [silicone Tile Sticker collar holder](https://www.amazon.com/dp/B0DNBBXNS7) (a 2-pack, in a few colours); the Holy-IoT fits inside it. It's about 6 × 3.4 cm (2.4 × 1.3 in) and fits collars up to 1.5 cm (0.6 in) wide, so it suits cats and small dogs, not wide dog collars.
 - Listeners and the software from pages [3](03-proxies.md) and [4](04-install.md).
 
 ## Steps
