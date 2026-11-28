@@ -20,7 +20,13 @@
 4. **Give it to the pet.** Sextant then creates "where is the cat" sensors you can use on a dashboard or in automations.
 5. **Walk the house.** Carry the tag room to room and check the map agrees.
 
-> TODO (David): the 3–4 trackers you tried before the Holy-IoT, and why each one didn't work out (too big, short battery, weak signal).
+### Trackers that didn't make it
+
+**Pawscout.** It's a good-looking tag, but on a cat it covers most of the chest:
+
+<img src="../images/pawscout-on-cat.jpg" alt="A black and white cat on a sofa wearing a Pawscout tag that covers most of its chest" width="320">
+
+> TODO (David): why the Pawscout didn't work out, and the other 2–3 trackers you tried before the Holy-IoT.
 
 > TODO (David): battery life of the Holy-IoT 25008, and how you know when it's running low.
 
