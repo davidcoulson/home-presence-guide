@@ -10,10 +10,9 @@
 
 ```mermaid
 flowchart LR
-    A["📱 Phone, ⌚ watch<br>or 🐾 collar tag"] -->|"Bluetooth<br>'I'm here'"| B["📡 Listeners<br>one or two per room"]
-    B --> C["🏠 Home Assistant<br>works out the room"]
-    C --> D["'The cat is upstairs'<br>'Sam is in the kitchen'"]
-    D --> E["💡 Lights follow you<br>🔒 Lock up when the last one leaves<br>🔔 Alert if the cat gets out"]
+    A["📱 ⌚ 🐾<br>Phone, watch<br>or collar tag"] -->|"I'm here"| B["📡 Listeners<br>around the house"]
+    B --> C["🏠 Home Assistant<br>Cat: upstairs<br>Sam: kitchen"]
+    C --> D["💡 Lights on<br>🔒 Door locked<br>🔔 Cat alert"]
 ```
 
 Nothing new to carry. The phones, watches and tags send a tiny Bluetooth "I'm here" every second or so. Small listeners around the house hear it, and Home Assistant works out which room is closest. [More on how the pieces fit](guide/02-how-it-fits.md).
