@@ -12,10 +12,11 @@
 
 ## Steps
 
-1. **Add the person** in Sextant and link their phone and watch to them.
-2. **Let the watch lead.** A watch that's unlocked is on someone's wrist, so it's the best guide. A watch on its charger says nothing about where its owner is.
-3. **Add home/away.** Link the phone app (or another location source) so the system knows when someone has left, not just gone quiet.
-4. **Optional: Wi-Fi.** If someone won't install the app, Home Assistant can often tell they're home from their phone joining Wi-Fi.
+1. **Let the system recognise their phone and watch.** These change their Bluetooth address every few minutes, and only a secret key from the device (its IRK) follows them. Sextant's page for adding a phone or watch walks you through getting the key and registering it with Home Assistant's Private BLE Device integration. Keep the phone awake and near a listener while you do it.
+2. **Add the person** in Sextant and link their phone and watch to them.
+3. **Let the watch lead.** A watch that's unlocked is on someone's wrist, so it's the best guide. A watch on its charger says nothing about where its owner is.
+4. **Add home/away.** Link the phone app (or another location source) so the system knows when someone has left, not just gone quiet.
+5. **Optional: Wi-Fi.** If someone won't install the app, Home Assistant can often tell they're home from their phone joining Wi-Fi.
 
 ## Questions people asked
 

@@ -13,7 +13,7 @@
 ## Steps
 
 1. **Install Bermuda.** It's a free add-on for Home Assistant. Follow the steps in its own guide.
-2. **Check it hears something.** Bring your phone close to a listener. Bermuda should show it with a distance.
+2. **Check it hears something.** Put a tag or another device with a fixed Bluetooth address next to a listener. Bermuda should show it with a distance. Phones and watches keep changing their address, so they need an extra step, covered on [page 6](06-people.md).
 3. **Install Sextant.** Follow its install page. It finds Bermuda by itself.
 4. **Open the Sextant panel** in Home Assistant's sidebar. It's empty for now. Next you'll draw your house.
 

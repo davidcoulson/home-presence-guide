@@ -40,7 +40,7 @@
 
 ### Battery life
 
-About 3 months, whichever battery you use. A rechargeable LIR2050 lasts about as long as a CR2032 coin cell, but you recharge it instead of throwing it away. Sextant shows each tag's battery level, so you can see when it's time.
+About 3 months, whichever battery you use. A rechargeable LIR2050 lasts about as long as a CR2032 coin cell, but you recharge it instead of throwing it away. Sextant shows the battery level of tags that report it, the Holy-IoT among them (at least one listener has to scan actively to pick it up). For other tags you can point Sextant at a battery sensor if one exists.
 
 The Holy-IoT in the small Tile Sticker holder, on a cat's collar. It's the small purple piece next to the bell:
 

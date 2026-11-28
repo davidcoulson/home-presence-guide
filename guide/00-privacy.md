@@ -17,7 +17,7 @@ This page comes first because it was the first thing most people raised. It's a 
 2. **Make opting out easy.** Someone who doesn't want to be placed just doesn't get a device added. Their phone stays unknown to the system.
 3. **Start with pets and things.** Tags on a collar or a keyring are a low-stakes way to try it.
 4. **Use rooms, not exact spots,** for people who'd rather not be pinned down.
-5. **Keep it local.** Everything here runs on your own Home Assistant at home. Nothing goes to a cloud service.
+5. **Keep it local.** Everything here runs on your own Home Assistant at home, and the positions never leave it. The one exception is optional: Sextant's aerial photo view fetches map tiles from Esri, which then sees which part of the map is being looked at. It stays off unless you choose it.
 6. **Decide who can see it.** Anyone with a Home Assistant login can view the map. Only admins can change the setup. Don't give logins to people outside the household.
 7. **Know what's kept.** Sextant keeps a few hours of position history for its map (6 hours by default, adjustable). Home Assistant keeps its own history of each sensor, usually for 10 days.
 

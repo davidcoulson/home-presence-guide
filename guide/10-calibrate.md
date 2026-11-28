@@ -9,6 +9,7 @@ Expect this to take a while. Getting a big house reliable took months of odd cas
 ## You'll need
 
 - Your phone, and a tag if you have pets.
+- An iBeacon on every ESPHome listener, so the listeners can hear each other. Calibration is built on those listener-to-listener distances. Sextant's install page has the few lines to add.
 - Time to walk the house.
 
 ## Steps

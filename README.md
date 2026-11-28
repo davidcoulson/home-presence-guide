@@ -59,8 +59,9 @@ Where the cat or dog is, and an alert if they get out.
 1. [Privacy](guide/00-privacy.md) (2 min)
 2. [Listeners](guide/03-proxies.md)
 3. [Install the software](guide/04-install.md)
-4. [Pets and tags](guide/07-pets-and-tags.md)
-5. [Escape alerts](guide/08-pets-outside.md)
+4. [Draw your house](guide/05-draw-your-house.md)
+5. [Pets and tags](guide/07-pets-and-tags.md)
+6. [Escape alerts](guide/08-pets-outside.md)
 
 </td>
 <td width="33%" valign="top">
