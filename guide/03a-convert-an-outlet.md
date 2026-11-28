@@ -58,7 +58,7 @@ It's much easier to do this while the chip is loose on the bench than after it's
 
    ![Probes on the chip's pads](../images/esp8685-flashing.jpg)
 
-3. **Make a starter program in ESPHome.** It only needs your Wi-Fi details. In the ESPHome dashboard, make a new device for an ESP32-C3, then choose **Install → Manual download → Factory format** and save the file.
+3. **Make a starter program in ESPHome.** It does nothing except join your Wi-Fi and accept updates over Wi-Fi, so you can load the real outlet program later without wires. You can use the same starter program for every outlet. In the ESPHome dashboard, make a new device for an ESP32-C3, then choose **Install → Manual download → Factory format** and save the file.
 4. **Load it onto the chip.** Plug the adapter into the computer, open [ESPHome Web](https://web.esphome.io/) in Chrome or Edge, click **Connect**, pick the adapter, then **Install** and choose the file you saved.
 5. **Unplug the adapter** and take the wires off.
 
@@ -94,13 +94,17 @@ It's much easier to do this while the chip is loose on the bench than after it's
 
 ### 4. Test it, then give it the real program
 
-1. **Power it up and check it joins your Wi-Fi.** It shows up in the ESPHome dashboard as a new device.
+1. **Power it up on the bench.** The test house uses a computer power cable with the socket end cut off. Its live (hot) and neutral wires go to the outlet's screws, and the earth (ground) wire isn't used on the bench. It is used once the outlet is back together and in the wall.
 
-> TODO (David): how you power it on the bench (`images/rrn00-power-lead.jpg` shows a lead on the screws), so the guide can say it safely.
+   ![Bench power lead on the screws](../images/rrn00-power-lead.jpg)
 
-2. **Install the outlet program over Wi-Fi.** It makes the two halves and buttons work and turns on the Bluetooth listener. The settings and pin layout are in [Sextant: hardware](https://github.com/davidcoulson/sextant/blob/main/docs/hardware.md), under "ELEGRP RRN00 outlets". Choose module `3` for the ESP8685-WROOM-03.
-3. **Check both halves switch and both buttons work** before you close it up.
-4. **Close it up and put it back in the wall** (or have an electrician do it).
+   > **The open board is live while it's plugged in.** Don't touch it. Unplug it before you handle it or change anything.
+
+2. **Check it joins your Wi-Fi.** It shows up in the ESPHome dashboard as a new device.
+
+3. **Install the outlet program over Wi-Fi.** It makes the two halves and buttons work and turns on the Bluetooth listener. The settings and pin layout are in [Sextant: hardware](https://github.com/davidcoulson/sextant/blob/main/docs/hardware.md), under "ELEGRP RRN00 outlets". Choose module `3` for the ESP8685-WROOM-03.
+4. **Check both halves switch and both buttons work** before you close it up.
+5. **Unplug it, close it up and put it back in the wall** (or have an electrician do it).
 
 ## Using the -06 instead
 
