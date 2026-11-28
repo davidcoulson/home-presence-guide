@@ -23,6 +23,7 @@
 - **11 in-wall outlets with USB ports** (s2224), converted the same way.
 - **Cloudfree SW1 light switches**, which run ESPHome without any changes.
 - **6 Shelly devices** running ESPHome.
+- **10 [Athom 12W colour bulbs](https://www.athom.tech/blank-1/12w-color-bulb-for-esphome)**, which come with ESPHome already on them. Only the indoor ones listen; the outdoor ones have Bluetooth turned off.
 
 > TODO (David): which wired board you use (the post says Xiao, please confirm the model), with a photo.
 
@@ -34,7 +35,7 @@
 No, 83. That's a large house finding every odd corner. A typical home needs far fewer: start with three per floor and add where it goes wrong.
 
 **Which devices go in the rooms?**
-Mostly converted smart outlets and wall switches running ESPHome, plus a few wired boards. See [What the test house uses](#what-the-test-house-uses).
+Mostly converted smart outlets and wall switches running ESPHome, plus smart bulbs and a few wired boards. See [What the test house uses](#what-the-test-house-uses).
 
 **Can my Echo / Alexa speakers be the listeners?**
 > TODO (David): whether Echo devices work as listeners with this setup, and how well.
