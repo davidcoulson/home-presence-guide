@@ -12,12 +12,19 @@
 
 ## Steps
 
-1. **Use devices you need anyway.** Many smart plugs and wall switches can run the free ESPHome software and become listeners too. That way you don't end up with a box and a charger on every shelf.
+1. **Use devices you need anyway.** Many smart plugs and wall switches can run the free ESPHome software and become listeners too. That way you don't end up with a box and a charger on every shelf. [How to convert an outlet](03a-convert-an-outlet.md), with photos.
 2. **Or buy ready-made ones.** Small ESPHome boards sold as Bluetooth proxies work straight away. Wired (Ethernet) ones are the most reliable.
 3. **Spread them out.** Aim for one in most rooms, at different heights, away from big metal things like fridges.
 4. **Add more where it's wrong.** If one room keeps getting mixed up with the next one, add a listener there.
 
-> TODO (David): the listener hardware you actually use. Which outlets and switches you converted, which wired board (the post says Xiao, please confirm the model), and a photo of each.
+### What the test house uses
+
+- **36 ELEGRP RRN00 smart outlets**, chip swapped: [how to convert one](03a-convert-an-outlet.md).
+- **11 in-wall outlets with USB ports** (s2224), converted the same way.
+- **Cloudfree SW1 light switches**, which run ESPHome without any changes.
+- **6 Shelly devices** running ESPHome.
+
+> TODO (David): which wired board you use (the post says Xiao, please confirm the model), with a photo.
 
 > TODO (David): a rough rule for normal houses, for example "a 3-bedroom, 2-floor house needs about N".
 
@@ -27,7 +34,7 @@
 No, 83. That's a large house finding every odd corner. A typical home needs far fewer: start with three per floor and add where it goes wrong.
 
 **Which devices go in the rooms?**
-Mostly converted smart plugs and wall switches running ESPHome, plus a few wired boards. See the TODO above.
+Mostly converted smart outlets and wall switches running ESPHome, plus a few wired boards. See [What the test house uses](#what-the-test-house-uses).
 
 **Can my Echo / Alexa speakers be the listeners?**
 > TODO (David): whether Echo devices work as listeners with this setup, and how well.

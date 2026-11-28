@@ -12,6 +12,7 @@ Do these in order. Each page is short.
 1. [Why room presence?](guide/01-why-rooms.md) What it's good for, and when you don't need it.
 2. [How the pieces fit](guide/02-how-it-fits.md). One picture of the whole setup.
 3. [Bluetooth listeners (proxies)](guide/03-proxies.md). What to buy and how many.
+   - [Turning a smart outlet into a listener](guide/03a-convert-an-outlet.md). Optional, needs soldering.
 4. [Install the software](guide/04-install.md). Bermuda, then Sextant.
 5. [Draw your house](guide/05-draw-your-house.md). Floors and rooms.
 6. [People: phones and watches](guide/06-people.md)
