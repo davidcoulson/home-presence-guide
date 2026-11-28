@@ -26,7 +26,9 @@
 
 <img src="../images/pawscout-on-cat.jpg" alt="A black and white cat on a sofa wearing a Pawscout tag that covers most of its chest" width="320">
 
-> TODO (David): the other 2–3 trackers you tried before the Holy-IoT, and why each one didn't work out.
+**Tile Sticker.** The right size, but a Tile keeps changing its Bluetooth address, and Bermuda lost track of it every time it did ([Bermuda issue #744](https://github.com/agittins/bermuda/issues/744)). Its holder turned out to be the useful part: the Holy-IoT fits in it.
+
+> TODO (David): any other trackers you tried before the Holy-IoT, and why each one didn't work out.
 
 > TODO (David): battery life of the Holy-IoT 25008, and how you know when it's running low.
 
