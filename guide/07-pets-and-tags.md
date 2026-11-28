@@ -30,7 +30,9 @@
 
 > TODO (David): battery life of the Holy-IoT 25008, and how you know when it's running low.
 
-> TODO (David): a photo of the tag in its holder on a collar.
+The Holy-IoT in the small Tile Sticker holder, on a cat's collar. It's the small purple piece next to the bell:
+
+<img src="../images/holy-iot-tile-holder-on-cat.jpg" alt="A tabby and white cat sitting on a fluffy blanket, with a small purple tag holder on its collar next to a bell" width="320">
 
 ## Questions people asked
 
