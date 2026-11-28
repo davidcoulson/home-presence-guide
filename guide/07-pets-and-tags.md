@@ -28,12 +28,10 @@
 
 **Tile Sticker.** The right size, but a Tile keeps changing its Bluetooth address, and Bermuda lost track of it every time it did ([Bermuda issue #744](https://github.com/agittins/bermuda/issues/744)). Its holder turned out to be the useful part: the Holy-IoT fits in it.
 
-**Also tried:**
+**Also tried.** All too big, or they hung off the collar and dangled, which annoyed the cat:
 - [Blue Charm BC011 MultiBeacon](https://www.amazon.com/dp/B085XN9B7N) (iBeacon with a button)
 - [Blue Charm BC021 MultiBeacon](https://www.amazon.com/dp/B08PCHJ1KS) (iBeacon with a button and motion sensing)
 - [Feasycom FSC-BP103B](https://www.amazon.com/dp/B0DSFGWWPG) (programmable iBeacon/Eddystone tag)
-
-> TODO (David): why each of these didn't work out (size, battery, signal?).
 
 ### Battery life
 
