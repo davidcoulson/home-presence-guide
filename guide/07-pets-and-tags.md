@@ -15,6 +15,9 @@
 ## Steps
 
 1. **Pick a tag.** The one tested here is the **Holy-IoT 25008** BLE tracker. It fits the small Tile Sticker collar holder and sits comfortably on a small cat's collar.
+
+   <img src="../images/holy-iot-25008.jpg" alt="The Holy-IoT 25008: a round blue circuit board, about the size of a coin, with a button in the middle" width="240">
+
 2. **Fit it to the collar.** Check it doesn't rub or dangle.
 3. **Find it in Sextant.** Once a couple of listeners hear it, it shows up in the list of things. Name it and set its type to cat or dog.
 4. **Give it to the pet.** Sextant then creates "where is the cat" sensors you can use on a dashboard or in automations.
