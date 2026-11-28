@@ -1,0 +1,49 @@
+[Guide](../README.md) › Pets and tags
+
+# 7. Pets and tags
+
+**In one line:** put a small Bluetooth tag on the collar and the house can tell you which room your pet is in.
+
+"Where is the cat?" is probably the most common reason anyone sets this up.
+
+## You'll need
+
+- One tag per pet, small and light enough for the collar.
+- A holder that fixes the tag to the collar.
+- Listeners and the software from pages [3](03-proxies.md) and [4](04-install.md).
+
+## Steps
+
+1. **Pick a tag.** The one tested here is the **Holy-IoT 25008** BLE tracker. It fits the small Tile Sticker collar holder and sits comfortably on a small cat's collar.
+2. **Fit it to the collar.** Check it doesn't rub or dangle.
+3. **Find it in Sextant.** Once a couple of listeners hear it, it shows up in the list of things. Name it and set its type to cat or dog.
+4. **Give it to the pet.** Sextant then creates "where is the cat" sensors you can use on a dashboard or in automations.
+5. **Walk the house.** Carry the tag room to room and check the map agrees.
+
+> TODO (David): the 3–4 trackers you tried before the Holy-IoT, and why each one didn't work out (too big, short battery, weak signal).
+
+> TODO (David): battery life of the Holy-IoT 25008, and how you know when it's running low.
+
+> TODO (David): a photo of the tag in its holder on a collar.
+
+## Questions people asked
+
+**Which tag do you use for pets?** *(asked by three people)*
+The Holy-IoT 25008, in the small Tile Sticker collar holder.
+
+**Can you give me the full rundown for pets?**
+This page and the next are that rundown. Listeners, then software, then a tag, then an alert.
+
+**Isn't a tag too big for a collar?**
+Some are. It took 3–4 tries to find one small enough. The Holy-IoT in the small holder is unobtrusive on a cat.
+
+**I've got a UGreen (or other) tag. Will it work?**
+Most tags that send Bluetooth signals show up. Tags that keep changing their address (like Tiles) need the Bermuda fork to follow them. Test yours with the walk in step 5.
+
+**Can a presence sensor find the cat instead?**
+Not reliably. Presence sensors are tuned for people, and small pets are easy to miss. A tag is the way to go for pets.
+
+## Want the details?
+
+- [Sextant: things, pets and tags](https://github.com/davidcoulson/sextant/blob/main/docs/things.md)
+- [Sextant: Tiles and Find My](https://github.com/davidcoulson/sextant/blob/main/docs/bermuda.md)

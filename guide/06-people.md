@@ -1,0 +1,41 @@
+[Guide](../README.md) › People
+
+# 6. People: phones and watches
+
+**In one line:** each person is placed by the device they're most likely to have on them: a watch on their wrist, or else their phone.
+
+## You'll need
+
+- Each person's phone, and their watch if they wear one.
+- The Home Assistant phone app on each phone, for home/away.
+- Their agreement (see [page 0](00-privacy.md)).
+
+## Steps
+
+1. **Add the person** in Sextant and link their phone and watch to them.
+2. **Let the watch lead.** A watch that's unlocked is on someone's wrist, so it's the best guide. A watch on its charger says nothing about where its owner is.
+3. **Add home/away.** Link the phone app (or another location source) so the system knows when someone has left, not just gone quiet.
+4. **Optional: Wi-Fi.** If someone won't install the app, Home Assistant can often tell they're home from their phone joining Wi-Fi.
+
+## Questions people asked
+
+**What do you track people with?**
+An Apple Watch when it's unlocked (meaning it's being worn), otherwise the iPhone.
+
+**How does it decide which room I'm in?**
+See [How the pieces fit](02-how-it-fits.md). In short, several listeners hear the device, and the closest-sounding ones win.
+
+**My kids don't have phones or watches. What then?**
+Bluetooth needs something to carry. For people with no device, use presence sensors in the rooms that matter: see [page 9](09-presence-sensors.md).
+
+**What if I leave my phone in another room?**
+Then the phone is in that room, and so are you, as far as the system knows. That's why a worn watch is preferred. It's also handy for finding the phone.
+
+**My kids won't install the app. Can I still tell when they're home?**
+Yes. Many routers can tell Home Assistant when a phone is on Wi-Fi. One person uses this to lock the front door when the last phone leaves.
+
+## Want the details?
+
+- [Sextant: people and things](https://github.com/davidcoulson/sextant/blob/main/docs/things.md)
+- [Home Assistant Companion app](https://companion.home-assistant.io/)
+- [Sextant: Bermuda, Apple devices and Find My](https://github.com/davidcoulson/sextant/blob/main/docs/bermuda.md)
