@@ -8,12 +8,7 @@
 
 ## How it works, in one picture
 
-```mermaid
-flowchart LR
-    A["📱 ⌚ 🐾<br>Phone, watch<br>or collar tag"] -->|"I'm here"| B["📡 Listeners<br>around the house"]
-    B --> C["🏠 Home Assistant<br>Cat: upstairs<br>Sam: kitchen"]
-    C --> D["💡 Lights on<br>🔒 Door locked<br>🔔 Cat alert"]
-```
+<img src="images/how-it-works.svg" alt="A phone, watch or collar tag says I'm here; listeners around the house hear it; Home Assistant works out the cat is upstairs and Sam is in the kitchen; then lights turn on, the door locks or a cat alert goes out" width="100%">
 
 Nothing new to carry. The phones, watches and tags send a tiny Bluetooth "I'm here" every second or so. Small listeners around the house hear it, and Home Assistant works out which room is closest. [More on how the pieces fit](guide/02-how-it-fits.md).
 
