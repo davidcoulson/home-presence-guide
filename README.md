@@ -17,6 +17,25 @@ flowchart LR
 
 Nothing new to carry. The phones, watches and tags send a tiny Bluetooth "I'm here" every second or so. Small listeners around the house hear it, and Home Assistant works out which room is closest. [More on how the pieces fit](guide/02-how-it-fits.md).
 
+## On your phone
+
+<table>
+<tr>
+<td width="33%" valign="top">
+<img src="images/sextant-occupancy-mobile.png" alt="A phone screen listing each floor and its rooms, with the people and pets in each room and the empty rooms listed underneath" width="100%">
+<p><b>Who's in each room</b>, floor by floor. The kitchen shows Robin is cooking.</p>
+</td>
+<td width="33%" valign="top">
+<img src="images/sextant-cards-tiles.png" alt="Dashboard tiles for four people and seven pets, each with a coloured avatar, the room they're in and how long ago" width="100%">
+<p><b>Dashboard cards</b> for people and pets, to put on any Home Assistant dashboard.</p>
+</td>
+<td width="33%" valign="top">
+<img src="images/sextant-cards-rings.png" alt="A compact strip and a ring layout showing the same people and pets with their rooms" width="100%">
+<p><b>Other layouts:</b> a compact strip, or rings with the pets underneath.</p>
+</td>
+</tr>
+</table>
+
 ## Pick your path
 
 You don't have to read everything. Choose what you want and follow those steps only.
@@ -136,4 +155,4 @@ This guide stays simple on purpose. Each project's own pages have the technical 
 
 Share your automations and your questions: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Licence: [CC BY 4.0](LICENSE). The map screenshot and house sketch come from [Sextant](https://github.com/davidcoulson/sextant) and use made-up names.
+Licence: [CC BY 4.0](LICENSE). The screenshots and house sketch come from [Sextant](https://github.com/davidcoulson/sextant) and use made-up names.
