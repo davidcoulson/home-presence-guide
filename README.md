@@ -83,7 +83,7 @@ Lights that follow you, lock-up when the last person leaves, announcements only 
 > **An afternoon, no soldering.**
 >
 > - Home Assistant, which you may already run.
-> - **3 ready-made Bluetooth listeners**, about $15–25 each: plug-in boards, or smart bulbs and plugs that come with ESPHome. Put one in the room you care about most and one on each side of it.
+> - **3 ready-made Bluetooth listeners**, about $8–30 each. A small ESP32 board such as the Seeed XIAO is under $10 plus a USB charger; a [bulb that comes with ESPHome](https://www.athom.tech/blank-1/12w-color-bulb-for-esphome) is about $15–20; a wired-network board like the [Olimex ESP32-POE-ISO](https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/open-source-hardware) is about $30. Put one in the room you care about most and one on each side of it.
 > - A **collar tag** for each pet, about $10. People need nothing: their phone and watch already work.
 >
 > More listeners make it more accurate. The test house has a lot of them, but you don't need that to start. Converting smart outlets yourself is cheaper per room, but it's optional and needs soldering.
