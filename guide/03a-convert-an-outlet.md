@@ -84,15 +84,13 @@ It's much easier to do this while the chip is loose on the bench than after it's
 
    ![Hardening the mask with UV light](../images/rrn00-uv.jpg)
 
-2. **Stand the new chip in the slot** and solder each pad from the back.
+2. **Stand the new chip in the slot** with its metal shield facing the middle of the outlet. The chip has 6 pads on one side and 5 on the other, and so does the slot. Check they line up before you solder. Then solder each pad from the back.
 
    ![The new chip soldered in, from the back](../images/rrn00-new-module-soldered.jpg)
 
    ![The new chip in place](../images/rrn00-new-module-pads.jpg)
 
    ![The new chip in place, from the front](../images/rrn00-new-module-front.jpg)
-
-> TODO (David): which way round does the chip go in the slot (metal shield facing which side)?
 
 ### 4. Test it, then give it the real program
 
