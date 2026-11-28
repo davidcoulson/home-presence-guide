@@ -24,11 +24,15 @@ The label on the back tells you which chip is inside. `FCC ID: 2ANDL-CBU` means 
 
 ![Back of the outlet, showing the FCC ID](../images/rrn00-back-label.jpg)
 
-> TODO (David): the outlet has shipped with two different chip layouts. How can you tell which one you have before opening it, and which replacement does each need (the ESP8685-WROOM-03 or the -06)?
+The old chip sits on a small carrier board that stands upright in a slot. There are two ways to replace it:
+
+- **ESP8685-WROOM-03** (this page): it fits straight into the slot in place of the old carrier board.
+- **ESP8685-WROOM-06**: take the Tuya chip off its carrier board, solder the -06 onto the carrier, and put the carrier back in the slot. See [Using the -06 instead](#using-the--06-instead).
 
 ## You'll need
 
 - An **ESP8685-WROOM-03** module, the replacement chip.
+- **UV-curing solder mask** and a UV light, to cover one pad (see step 3).
 - A **USB-to-serial adapter** that can run at 3.3 V. A CP2102 board is shown here.
 - A way to touch tiny pads with wires while you load the software. Probe arms (PCBite is shown), or fine wires soldered on for a moment.
 - A soldering iron, solder and flux.
@@ -76,7 +80,11 @@ It's much easier to do this while the chip is loose on the bench than after it's
 
 ### 3. Fit the new chip
 
-1. **Stand the new chip in the slot** and solder each pad from the back.
+1. **Cover the chip's EN pad.** In this outlet, the slot pad that lines up with EN drives the outlet's status light. If the two touch, the chip won't run. Put a thin layer of UV-curing solder mask over the EN pad and harden it with the UV light.
+
+   ![Hardening the mask with UV light](../images/rrn00-uv.jpg)
+
+2. **Stand the new chip in the slot** and solder each pad from the back.
 
    ![The new chip soldered in, from the back](../images/rrn00-new-module-soldered.jpg)
 
@@ -85,8 +93,6 @@ It's much easier to do this while the chip is loose on the bench than after it's
    ![The new chip in place, from the front](../images/rrn00-new-module-front.jpg)
 
 > TODO (David): which way round does the chip go in the slot (metal shield facing which side)?
-
-> TODO (David): the UV-light photo (`images/rrn00-uv.jpg`). Is that UV glue to hold the chip, or something else? It needs a step if it's part of the process.
 
 ### 4. Test it, then give it the real program
 
@@ -97,6 +103,14 @@ It's much easier to do this while the chip is loose on the bench than after it's
 2. **Install the outlet program over Wi-Fi.** It makes the two halves and buttons work and turns on the Bluetooth listener. The settings and pin layout are in [Sextant: hardware](https://github.com/davidcoulson/sextant/blob/main/docs/hardware.md), under "ELEGRP RRN00 outlets". Choose module `3` for the ESP8685-WROOM-03.
 3. **Check both halves switch and both buttons work** before you close it up.
 4. **Close it up and put it back in the wall** (or have an electrician do it).
+
+## Using the -06 instead
+
+1. Take the old carrier board out of the slot, as in step 2.
+2. Desolder the Tuya chip from the carrier board.
+3. Solder the ESP8685-WROOM-06 onto the carrier in its place. Load the software first, as in step 1.
+4. Put the carrier back in the slot and solder it in.
+5. When you install the outlet program, choose module `6`. The -06 uses different pins from the -03.
 
 ## Questions people asked
 
