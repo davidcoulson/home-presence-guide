@@ -22,11 +22,11 @@
 
 ### Trackers that didn't make it
 
-**Pawscout.** It's a good-looking tag, but on a cat it covers most of the chest:
+**Pawscout.** Too big. On a cat it covers most of the chest:
 
 <img src="../images/pawscout-on-cat.jpg" alt="A black and white cat on a sofa wearing a Pawscout tag that covers most of its chest" width="320">
 
-> TODO (David): why the Pawscout didn't work out, and the other 2–3 trackers you tried before the Holy-IoT.
+> TODO (David): the other 2–3 trackers you tried before the Holy-IoT, and why each one didn't work out.
 
 > TODO (David): battery life of the Holy-IoT 25008, and how you know when it's running low.
 
