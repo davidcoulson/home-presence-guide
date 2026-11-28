@@ -35,6 +35,7 @@ The old chip sits on a small carrier board that stands upright in a slot. There 
 - **UV-curing solder mask** and a UV light, to cover one pad (see step 3).
 - A **USB-to-serial adapter** that can run at 3.3 V. A CP2102 board is shown here.
 - A way to touch tiny pads with wires while you load the software. Probe arms (PCBite is shown), or fine wires soldered on for a moment.
+- A **T7 Torx** screwdriver bit, to open the outlet.
 - A soldering iron, solder and flux.
 - A computer with the Chrome or Edge browser and ESPHome in Home Assistant.
 
@@ -64,7 +65,7 @@ It's much easier to do this while the chip is loose on the bench than after it's
 
 ### 2. Take the old chip out
 
-1. **Open the outlet.** The back cover is held on by screws.
+1. **Open the outlet.** The back cover is held on by Torx screws, so you need a **T7** screwdriver bit.
 
    ![The outlet opened](../images/rrn00-opened.jpg)
 
