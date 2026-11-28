@@ -30,7 +30,9 @@
 
 > TODO (David): any other trackers you tried before the Holy-IoT, and why each one didn't work out.
 
-> TODO (David): battery life of the Holy-IoT 25008, and how you know when it's running low.
+### Battery life
+
+About 3 months, whichever battery you use. A rechargeable 2050 battery lasts about as long as a CR2032 coin cell, but you recharge it instead of throwing it away. Sextant shows each tag's battery level, so you can see when it's time.
 
 The Holy-IoT in the small Tile Sticker holder, on a cat's collar. It's the small purple piece next to the bell:
 
