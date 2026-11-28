@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 215" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
   <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs>
-  <rect width="900" height="190" rx="14" fill="#f8fafc"/>
+  <rect width="900" height="215" rx="14" fill="#f8fafc"/>
   <g stroke="#6b7280" stroke-width="2.5" marker-end="url(#a)">
-    <line x1="208" y1="95" x2="236" y2="95"/><line x1="428" y1="95" x2="456" y2="95"/><line x1="668" y1="95" x2="696" y2="95"/>
+    <line x1="208" y1="115" x2="236" y2="115"/><line x1="428" y1="115" x2="456" y2="115"/><line x1="668" y1="115" x2="696" y2="115"/>
   </g>
-  <text x="222" y="80" font-size="13" fill="#6b7280" text-anchor="middle" font-style="italic">"I'm here"</text>
-  <g font-size="17" fill="#111827" text-anchor="middle">
-    <rect x="20" y="25" width="186" height="140" rx="12" fill="#e0f2fe" stroke="#7dd3fc"/>
-    <text x="113" y="68" font-size="30">📱 ⌚ 🐾</text>
-    <text x="113" y="108">Phone, watch</text><text x="113" y="132">or collar tag</text>
-    <rect x="240" y="25" width="186" height="140" rx="12" fill="#ede9fe" stroke="#c4b5fd"/>
-    <text x="333" y="68" font-size="30">📡</text>
-    <text x="333" y="108">Listeners</text><text x="333" y="132">around the house</text>
-    <rect x="460" y="25" width="206" height="140" rx="12" fill="#dcfce7" stroke="#86efac"/>
-    <text x="563" y="68" font-size="30">🏠</text>
-    <text x="563" y="102" font-weight="600">Home Assistant</text>
-    <text x="563" y="126" font-size="15" fill="#374151">Cat: upstairs</text><text x="563" y="148" font-size="15" fill="#374151">Sam: kitchen</text>
-    <rect x="700" y="25" width="180" height="140" rx="12" fill="#fef3c7" stroke="#fcd34d"/>
-    <text x="790" y="68" font-size="30">💡 🔒 🔔</text>
-    <text x="790" y="104">Lights on</text><text x="790" y="126">Door locked</text><text x="790" y="148">Cat alert</text>
+    <text x="222" y="28" font-size="18" fill="#6b7280" text-anchor="middle" font-style="italic">"I'm here"</text>
+  <g font-size="21" fill="#111827" text-anchor="middle">
+    <rect x="20" y="45" width="186" height="140" rx="12" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="113" y="90" font-size="34">📱 ⌚ 🐾</text>
+    <text x="113" y="130">Phone, watch</text><text x="113" y="154">or collar tag</text>
+    <rect x="240" y="45" width="186" height="140" rx="12" fill="#ede9fe" stroke="#c4b5fd"/>
+    <text x="333" y="90" font-size="34">📡</text>
+    <text x="333" y="130">Listeners</text><text x="333" y="154">around the house</text>
+    <rect x="460" y="45" width="206" height="140" rx="12" fill="#dcfce7" stroke="#86efac"/>
+    <text x="563" y="90" font-size="34">🏠</text>
+    <text x="563" y="124" font-weight="600">Home Assistant</text>
+    <text x="563" y="148" font-size="19" fill="#374151">Cat: upstairs</text><text x="563" y="170" font-size="19" fill="#374151">Sam: kitchen</text>
+    <rect x="700" y="45" width="180" height="140" rx="12" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="790" y="90" font-size="34">💡 🔒 🔔</text>
+    <text x="790" y="126">Lights on</text><text x="790" y="148">Door locked</text><text x="790" y="170">Cat alert</text>
   </g>
 </svg>
