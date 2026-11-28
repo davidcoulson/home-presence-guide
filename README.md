@@ -26,12 +26,20 @@ Nothing new to carry. The phones, watches and tags send a tiny Bluetooth "I'm he
 <p><b>Who's in each room</b>, floor by floor. The kitchen shows Robin is cooking.</p>
 </td>
 <td width="33%" valign="top">
-<img src="images/sextant-cards-tiles.png" alt="Dashboard tiles for four people and seven pets, each with a coloured avatar, the room they're in and how long ago" width="100%">
+<img src="images/sextant-cards-tiles.jpg" alt="Dashboard tiles for four people and seven pets, each with an avatar, the room they're in and how long ago" width="100%">
 <p><b>Dashboard cards</b> for people and pets, to put on any Home Assistant dashboard.</p>
 </td>
 <td width="33%" valign="top">
-<img src="images/sextant-cards-rings.png" alt="A compact strip and a ring layout showing the same people and pets with their rooms" width="100%">
+<img src="images/sextant-cards-rings.jpg" alt="A compact strip and a ring layout showing the same people and pets with their rooms" width="100%">
 <p><b>Other layouts:</b> a compact strip, or rings with the pets underneath.</p>
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+<img src="images/sextant-cards-pets.jpg" alt="A pets card: the dog large at the top, the cats below, each with its room, and a small face of the person each pet is with" width="100%">
+</td>
+<td valign="top">
+<p><b>Pets and their company:</b> each pet's room, and who it's with right now.</p>
 </td>
 </tr>
 </table>
@@ -155,4 +163,4 @@ This guide stays simple on purpose. Each project's own pages have the technical 
 
 Share your automations and your questions: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Licence: [CC BY 4.0](LICENSE). The screenshots and house sketch come from [Sextant](https://github.com/davidcoulson/sextant) and use made-up names.
+Licence: [CC BY 4.0](LICENSE). The screenshots and house sketch come from [Sextant](https://github.com/davidcoulson/sextant) and use made-up names and avatars drawn by ChatGPT.
