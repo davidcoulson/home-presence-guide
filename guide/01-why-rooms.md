@@ -37,6 +37,9 @@ See the list above. Most people start with lights or announcements.
 **I live with one other person. Do I need this?**
 Probably not for people. It's most useful in bigger homes, busy households and homes with pets.
 
+**Our house is small and we don't carry our phones around. Is it worth it?**
+Probably not with Bluetooth alone. It places the phone or watch, not you, so a phone left on the sofa puts you on the sofa. And small rooms next to each other are easy to mix up. Try a few presence sensors in the rooms you use most instead ([page 9](09-presence-sensors.md)), or stay with home/away. Both are fair answers.
+
 **Shouldn't you ask *why* before building it?**
 Yes, so start from one thing you want the house to do. For many people the building is half the fun, too.
 

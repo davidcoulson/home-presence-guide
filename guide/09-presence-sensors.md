@@ -1,6 +1,6 @@
 [Guide](../README.md) › Presence sensors
 
-# 9. Presence sensors for people without a device
+# 9. Presence sensors for people who don't carry a device
 
 **In one line:** a presence sensor sees that *someone* is in a room, with nothing to carry, which makes it a good match for Bluetooth, which knows *who*.
 
@@ -23,6 +23,9 @@ The sensor used here is the **Apollo R Pro-1**. Only a couple are installed so f
 > TODO (David): how you placed the Apollo R Pro-1s, and what they've been good and bad at.
 
 ## Questions people asked
+
+**We don't carry our phones around the house. Will this help?**
+Yes, and it's often the better choice. A presence sensor doesn't care where your phone is. In a home with two people, knowing *someone* is in the living room is usually enough for lights and the TV.
 
 **My kids don't carry phones. Can I still tell which room they're in?**
 You can tell *someone* is in a room, not who. That's often enough: lights and TV don't care who's there.

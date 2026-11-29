@@ -35,6 +35,14 @@ Then the phone is in that room, and so are you, as far as the system knows. That
 **My kids won't install the app. Can I still tell when they're home?**
 Yes. Many routers can tell Home Assistant when a phone is on Wi-Fi. One person uses this to lock the front door when the last phone leaves.
 
+**We use Android phones, or a Galaxy Watch. Does that work?**
+The test house is all Apple, so this guide hasn't been tried with Android. The Home Assistant app for Android has a "BLE Transmitter" sensor, off by default, that makes the phone send a steady Bluetooth beacon. Bermuda can follow that beacon like a tag. There's no "watch is on a wrist" or "phone is in use" signal for Android yet, so the phone counts wherever it is.
+
+> TODO (David): whether a Galaxy Watch or other Wear OS watch sends anything Bermuda can follow.
+
+**What about a Fitbit or other fitness band?**
+Not reliably. Most bands only send Bluetooth to their own phone, and a band on the nightstand says nothing about where its owner is.
+
 ## Want the details?
 
 - [Sextant: people and things](https://github.com/davidcoulson/sextant/blob/main/docs/things.md)

@@ -40,6 +40,12 @@ Mostly converted smart outlets and wall switches running ESPHome, plus smart bul
 **Can my Echo / Alexa speakers be the listeners?**
 > TODO (David): whether Echo devices work as listeners with this setup, and how well.
 
+**My Wi-Fi router covers the whole house. Isn't one listener enough?**
+No. Wi-Fi coverage tells you a device is in range, not where it is. Room presence works by comparing how loudly several listeners hear the same device, and the closest one wins. So you want a listener in each room you care about, even in a small house.
+
+**My house is small. Will it mix up rooms?**
+Sometimes, near doorways and through thin walls. Put each listener where people spend time in that room, such as by the couch or the bed, rather than on the wall it shares with the next room. If two rooms still get mixed up, a presence sensor in one of them helps ([page 9](09-presence-sensors.md)).
+
 **Does it have to be ESPHome?**
 ESPHome is what this guide was tested with. Shelly Gen2 and later devices also work as listeners.
 

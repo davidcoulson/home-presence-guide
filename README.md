@@ -130,7 +130,7 @@ What each page asks of you: 🟢 just reading · 🟡 some setup in Home Assista
 | 6 | [People: phones and watches](guide/06-people.md) | 🟡 |
 | 7 | [Pets and tags](guide/07-pets-and-tags.md) | 🟡 |
 | 8 | [Pets outside, and escape alerts](guide/08-pets-outside.md) | 🟡 |
-| 9 | [Presence sensors for people without a device](guide/09-presence-sensors.md) | 🟡 |
+| 9 | [Presence sensors for people who don't carry a device](guide/09-presence-sensors.md) | 🟡 |
 | 10 | [Calibrate and check it's right](guide/10-calibrate.md) | 🟡 |
 | 11 | [Reading the map](guide/11-reading-the-map.md) | 🟢 |
 | 12 | [Automations people actually use](guide/12-automations.md) | 🟡 |
