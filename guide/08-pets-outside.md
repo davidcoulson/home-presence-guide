@@ -28,7 +28,7 @@ Yes. Alert when the tag hasn't been heard for a few minutes. Treat it as "tag no
 Bluetooth tags only work in range of your listeners. For further afield, use a GPS pet tracker with a Home Assistant integration.
 
 **My cats sneak out when the door doesn't shut properly.**
-The quiet-tag alert covers this. You can also pair it with a door sensor: "door open, and the cat was last seen by the door".
+The quiet-tag alert covers this. You can also pair it with a door sensor: "door open, and the cat was last seen by the door". If Sextant knows about your doors, it keeps a pet "inside" once the door shuts. A door that opens and shuts very quickly can be missed, so a cat that slipped out may still show as in. Press **Release** on her details and Sextant places her afresh.
 
 ## Want the details?
 
