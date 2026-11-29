@@ -31,7 +31,7 @@ Nothing new to carry. The phones, watches and tags send a tiny Bluetooth "I'm he
 </tr>
 <tr>
 <td colspan="2" valign="top">
-<img src="images/sextant-cards-pets.jpg" alt="A pets card: the dog large at the top, the cats below, each with its room, and a small face of the person each pet is with" width="100%">
+<img src="images/sextant-cards-pets.jpg" alt="A pets card: the dog large at the top, the cats below, each with its room, a moon on the ones resting, and a name pill under a cat that is with a person" width="100%">
 </td>
 <td valign="top">
 <p><b>Pets and their company:</b> each pet's room, and who it's with right now.</p>
@@ -159,4 +159,4 @@ This guide stays simple on purpose. Each project's own pages have the technical 
 
 Share your automations and your questions: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Licence: [CC BY 4.0](LICENSE). The screenshots and house sketch come from [Sextant](https://github.com/davidcoulson/sextant) and use made-up names and avatars drawn by ChatGPT.
+Licence: [CC BY 4.0](LICENSE). The screenshots and house sketch come from [Sextant](https://github.com/davidcoulson/sextant) and use made-up names, with avatars and pet portraits made by ChatGPT.
