@@ -1,0 +1,18 @@
+/ {
+	zephyr,user {
+		/* battery sense input (AIN7), behind the vbat-pwr switch */
+		io-channels = <&adc 7>;
+	};
+};
+
+/* Power the antenna switch and select the on-board antenna. NCS v3.2.4 leaves both off
+ * (weak signal); newer Zephyr board files do this themselves, so drop it after an SDK update.
+ */
+&rfsw_pwr {
+	regulator-boot-on;
+};
+
+&rfsw_ctl {
+	enable-gpios = <&gpio2 5 GPIO_ACTIVE_LOW>;
+	regulator-boot-on;
+};
