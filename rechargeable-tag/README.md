@@ -12,7 +12,7 @@ This is an advanced, optional build. You need to be comfortable building firmwar
 
 - **The board:** a Seeed Studio XIAO nRF54L15 Sense. It's about 21 × 18 mm. It has Bluetooth, a motion sensor, and a charger for a small LiPo battery built in. You charge it over USB-C.
 - **What it sends:** an iBeacon, every half second, from an address that never changes. Trackers that match a tag by its address keep following it.
-- **Resting or moving:** a resting signal is always on air. When the motion sensor feels movement, a second signal joins it for 20 seconds. The thresholds are the same as the Holy-IoT tag's (168 mg and 1680 mg).
+- **Resting or moving:** a resting signal is always on air. When the motion sensor feels movement, a second signal joins it for 20 seconds. The thresholds are the same as the Holy-IoT tag's (168 mg and 672 mg).
 - **Battery level:** read when the tag starts and then about every 3 hours, and sent with the activity level.
 
 ## You'll need
@@ -45,8 +45,8 @@ Activity levels:
 | Level | Sent by | Meaning |
 |-------|---------|---------|
 | 0 | resting beacon | always sent |
-| 1 | movement beacon | movement between 168 mg and 1680 mg |
-| 2 | movement beacon | movement over 1680 mg |
+| 1 | movement beacon | movement from 168 mg up to 672 mg |
+| 2 | movement beacon | movement of 672 mg or more |
 
 The movement beacon carries the highest level felt since it came on. A burst that starts gently and then gets lively moves from 1 to 2, and stays at 2 until the burst ends.
 

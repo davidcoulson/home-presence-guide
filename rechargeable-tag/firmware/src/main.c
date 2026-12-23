@@ -174,8 +174,8 @@ int main(void)
 			k_msleep(80); /* the kernel sleeps the CPU here */
 		}
 
-		/* Holy-IoT levels: 0 below 168 mg (5 x 33.6), 1 below 1680 mg (5 x 336), else 2 */
-		uint8_t now = peak < 0.168f ? 0 : peak < 1.68f ? 1 : 2;
+		/* Holy-IoT levels: 1 from 168 mg (5 x 33.6), 2 from 672 mg (2 x 336) */
+		uint8_t now = peak >= 0.672f ? 2 : peak >= 0.168f ? 1 : 0;
 
 		if (now > 0) {
 			burst = MAX(burst, now);
