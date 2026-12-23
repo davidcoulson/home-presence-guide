@@ -13,7 +13,7 @@ This is an advanced, optional build. You need to be comfortable building firmwar
 - **The board:** a Seeed Studio XIAO nRF54L15 Sense. It's about 21 × 18 mm. It has Bluetooth, a motion sensor, and a charger for a small LiPo battery built in. You charge it over USB-C.
 - **What it sends:** an iBeacon, every half second, from an address that never changes. Trackers that match a tag by its address keep following it.
 - **Resting or moving:** the motion sensor sets an activity level of 0, 1 or 2, using the same thresholds as the Holy-IoT tag (168 mg and 1680 mg).
-- **Battery level:** read about every 5 minutes and sent with the activity level.
+- **Battery level:** read when the tag starts and then about every 3 hours, and sent with the activity level.
 
 ## You'll need
 

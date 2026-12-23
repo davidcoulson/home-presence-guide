@@ -20,7 +20,8 @@
 
 #define SAMPLES_PER_WINDOW 6   /* x 80 ms = about half a second */
 #define HOLD_WINDOWS       6   /* a level stays on air about 3 s, so listeners don't miss it */
-#define BATTERY_WINDOWS    600 /* read the battery about every 5 minutes */
+#define BATTERY_WINDOWS    22500 /* read the battery about every 3 hours */
+#define IMU_RETRY_WINDOWS  600   /* if the IMU didn't answer, try again about every 5 minutes */
 
 static const struct i2c_dt_spec imu = I2C_DT_SPEC_GET(DT_ALIAS(imu0));
 static const struct adc_dt_spec vbat = ADC_DT_SPEC_GET(DT_PATH(zephyr_user));
@@ -142,9 +143,9 @@ int main(void)
 				pct = CLAMP((mv - 3300) * 100 / 900, 0, 100);
 			}
 			printk("battery %d mV, %u%%\n", mv, pct);
-			if (!imu_ok) {
-				imu_ok = imu_init();
-			}
+		}
+		if (!imu_ok && n % IMU_RETRY_WINDOWS == 0) {
+			imu_ok = imu_init();
 		}
 
 		for (int i = 0; i < SAMPLES_PER_WINDOW; i++) {
