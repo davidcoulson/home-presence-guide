@@ -2,18 +2,18 @@
 
 # A rechargeable pet tag you build yourself
 
-**In one line:** a small board with a rechargeable battery that does what the Holy-IoT tag does: says "I'm here" twice a second, and sends a second signal while your pet is moving.
+**In one line:** a small board with a rechargeable battery that does what the Holy-IoT tag does: says "I'm here" a few times a second, and whether your pet is still or moving.
 
 This is an advanced, optional build. You need to be comfortable building firmware from a command line. If you're not, the [Holy-IoT tag](../guide/07-pets-and-tags.md) works out of the box.
 
-> **Status: early.** It runs on a desk and listeners around the house hear it. It has not been worn by a pet yet. Battery life has not been measured, and there is no case design.
+> **Status: early.** An earlier version ran on a desk and listeners around the house heard it. This version builds, but has not run on a board yet. It has not been worn by a pet yet. Battery life has not been measured, and there is no case design.
 
 ## What it is
 
 - **The board:** a Seeed Studio XIAO nRF54L15 Sense. It's about 21 × 18 mm. It has Bluetooth, a motion sensor, and a charger for a small LiPo battery built in. You charge it over USB-C.
-- **What it sends:** an iBeacon, every half second, from an address that never changes. Trackers that match a tag by its address keep following it.
-- **Resting or moving:** a resting signal is always on air. When the motion sensor feels movement, a second signal joins it for 20 seconds. The thresholds are the same as the Holy-IoT tag's (183 mg and 732 mg).
-- **Battery level:** read when the tag starts and then about every 3 hours, and sent with the activity level.
+- **What it sends:** an iBeacon, from an address that never changes. Trackers that match a tag by its address keep following it.
+- **Still, moving or fast:** every signal says which. A movement shows at once and is repeated for 20 seconds, because listeners miss many signals. It sends more often while moving.
+- **Battery level:** read when the tag starts and then about every 3 hours, and sent with the motion state.
 
 ## You'll need
 
@@ -28,29 +28,34 @@ This is an advanced, optional build. You need to be comfortable building firmwar
 |-------|-------|
 | UUID | `CA77A600-5415-4C15-9000-000000000001` (made up; change it if you like) |
 | Major | `10770` |
-| Minor | battery percent × 256 + activity level |
-| Interval | 500 ms, for each of the two signals |
+| Minor | battery percent × 256 + motion state |
+| Last byte | strongest movement of about the last 10 seconds, in steps of 8 mg (255 = about 2 g or more) |
+| Interval | 400 ms while still, 200 ms while moving |
 
-The tag sends two iBeacons from the same address:
+So a minor of `20482` means 80% battery and moving. To split it: the state is the remainder after dividing by 256, and the battery percent is the whole-number result.
 
-- **Resting beacon:** always on air, activity level 0.
-- **Movement beacon:** on air only after movement, activity level 1 or 2. It stops 20 seconds after the last movement. If the pet keeps moving, it keeps going.
+| State | Meaning |
+|-------|---------|
+| 1 | still: nothing over the threshold for 20 seconds |
+| 2 | moving: 100 mg or more |
+| 3 | fast: 732 mg or more, such as a jump or a hard shake |
+| 0 | the motion sensor isn't answering, so the tag doesn't know |
 
-So a minor of `20481` means 80% battery and level 1. To split it: the level is the remainder after dividing by 256, and the battery percent is the whole-number result.
+The numbers 1, 2 and 3 are the ones [Sextant](https://github.com/davidcoulson/sextant) uses for a Holy-IoT tag's slots.
 
-A tracker has to know about this split. One that expects minor to be exactly 0, 1 or 2 will not understand it.
+The last byte of an iBeacon normally says how strong the signal is at 1 m. This tag doesn't send that, so an app that works out distance from it will be wrong.
 
-Activity levels:
+## Tune it for your pet
 
-| Level | Sent by | Meaning |
-|-------|---------|---------|
-| 0 | resting beacon | always sent |
-| 1 | movement beacon | movement from 183 mg up to 732 mg |
-| 2 | movement beacon | movement of 732 mg or more |
+The movement threshold is a first guess. Let your pet wear the tag for a night, then compare the last byte while it walks and while it sleeps or grooms. Pick a value between the two and change `MOVE_G` in [`firmware/src/motion.h`](firmware/src/motion.h). `QUIET_MS`, in the same file, is how long a movement is repeated.
 
-The movement beacon carries the highest level felt since it came on. A burst that starts gently and then gets lively moves from 1 to 2, and stays at 2 until the burst ends.
+The two intervals are at the top of [`firmware/src/main.c`](firmware/src/main.c). For keys or a bag, 1000 ms while still saves battery. Don't go over 2000 ms.
 
-The movement beacon costs battery only while it's on air, so a pet that sleeps most of the day pays very little for it.
+After a change to `motion.h`, check it on your computer, from the `firmware` folder:
+
+```bash
+gcc -Wall -Wextra -Werror test/motion_test.c -o /tmp/motion_test && /tmp/motion_test
+```
 
 ## Build it
 
@@ -90,9 +95,9 @@ BLE: advertising as XX:XX:XX:XX:XX:XX (random)
 battery 4028 mV, 80%
 ```
 
-- **`IMU: no answer`** means the board is not the Sense version. It still works as a plain tag, with the level always 0.
+- **`IMU: no answer`** means the board is not the Sense version. It still works as a plain tag, with the state always 0.
 - **The address** on the second line is the tag's own. It stays the same after reflashing. Use it to find the tag in your tracker.
-- **Shake the board** and it should print `moving: minor 20481 (battery 80%, level 1)`. Leave it still for 20 seconds and it prints `resting`.
+- **Tilt the board** and it should print `state 2 (battery 80%, peak 240 mg)`; shake it hard for `state 3`. Leave it still for 20 seconds and it prints `state 1`.
 
 Then flash the collar version.
 
@@ -110,6 +115,6 @@ Each board has its own address, so two tags with the same firmware are still tol
 
 - **Battery life** has not been measured.
 - **The battery reading** has not been checked against a meter with a real battery. The percentage is a straight line from 3.3 V (empty) to 4.2 V (full), which is rough.
-- **The activity levels** have not been compared side by side with a Holy-IoT tag. The thresholds are the same, but the two motion sensors may not feel a movement the same way.
+- **The motion states** have not been tried on a pet, or compared side by side with a Holy-IoT tag.
 - **Transmit power** is at the default (0 dBm). The board can go higher, at a cost in battery.
 - **No case yet.**
