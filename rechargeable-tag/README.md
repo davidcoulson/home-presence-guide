@@ -2,7 +2,7 @@
 
 # A rechargeable pet tag you build yourself
 
-**In one line:** a small board with a rechargeable battery that does what the Holy-IoT tag does: says "I'm here" twice a second, and says whether your pet is resting or moving.
+**In one line:** a small board with a rechargeable battery that does what the Holy-IoT tag does: says "I'm here" twice a second, and sends a second signal while your pet is moving.
 
 This is an advanced, optional build. You need to be comfortable building firmware from a command line. If you're not, the [Holy-IoT tag](../guide/07-pets-and-tags.md) works out of the box.
 
@@ -12,7 +12,7 @@ This is an advanced, optional build. You need to be comfortable building firmwar
 
 - **The board:** a Seeed Studio XIAO nRF54L15 Sense. It's about 21 × 18 mm. It has Bluetooth, a motion sensor, and a charger for a small LiPo battery built in. You charge it over USB-C.
 - **What it sends:** an iBeacon, every half second, from an address that never changes. Trackers that match a tag by its address keep following it.
-- **Resting or moving:** the motion sensor sets an activity level of 0, 1 or 2, using the same thresholds as the Holy-IoT tag (168 mg and 1680 mg).
+- **Resting or moving:** a resting signal is always on air. When the motion sensor feels movement, a second signal joins it for 20 seconds. The thresholds are the same as the Holy-IoT tag's (168 mg and 1680 mg).
 - **Battery level:** read when the tag starts and then about every 3 hours, and sent with the activity level.
 
 ## You'll need
@@ -29,7 +29,12 @@ This is an advanced, optional build. You need to be comfortable building firmwar
 | UUID | `CA77A600-5415-4C15-9000-000000000001` (made up; change it if you like) |
 | Major | `10770` |
 | Minor | battery percent × 256 + activity level |
-| Interval | 500 ms |
+| Interval | 500 ms, for each of the two signals |
+
+The tag sends two iBeacons from the same address:
+
+- **Resting beacon:** always on air, activity level 0.
+- **Movement beacon:** on air only after movement, activity level 1 or 2. It stops 20 seconds after the last movement. If the pet keeps moving, it keeps going.
 
 So a minor of `20481` means 80% battery and level 1. To split it: the level is the remainder after dividing by 256, and the battery percent is the whole-number result.
 
@@ -37,13 +42,15 @@ A tracker has to know about this split. One that expects minor to be exactly 0, 
 
 Activity levels:
 
-| Level | Movement in the last few seconds |
-|-------|----------------------------------|
-| 0 | under 168 mg: resting |
-| 1 | 168 mg to 1680 mg: moving |
-| 2 | over 1680 mg: moving a lot |
+| Level | Sent by | Meaning |
+|-------|---------|---------|
+| 0 | resting beacon | always sent |
+| 1 | movement beacon | movement between 168 mg and 1680 mg |
+| 2 | movement beacon | movement over 1680 mg |
 
-A level stays on air for about 3 seconds after the movement, so listeners don't miss a short burst.
+The movement beacon carries the highest level felt since it came on. A burst that starts gently and then gets lively moves from 1 to 2, and stays at 2 until the burst ends.
+
+The movement beacon costs battery only while it's on air, so a pet that sleeps most of the day pays very little for it.
 
 ## Build it
 
@@ -81,12 +88,11 @@ Flash the bench version first and watch the serial port. A good board prints:
 IMU: ok
 BLE: advertising as XX:XX:XX:XX:XX:XX (random)
 battery 4028 mV, 80%
-minor 20480 (battery 80%, level 0)
 ```
 
 - **`IMU: no answer`** means the board is not the Sense version. It still works as a plain tag, with the level always 0.
 - **The address** on the second line is the tag's own. It stays the same after reflashing. Use it to find the tag in your tracker.
-- **Shake the board** and a new `minor` line should appear with level 1 or 2.
+- **Shake the board** and it should print `moving: minor 20481 (battery 80%, level 1)`. Leave it still for 20 seconds and it prints `resting`.
 
 Then flash the collar version.
 

@@ -1,5 +1,6 @@
-/* Pet tag: an iBeacon whose minor carries battery percent (high byte) and an activity
- * level 0-2 from the on-board accelerometer (low byte).
+/* Pet tag: two iBeacons from one address. The resting beacon is always on air with
+ * activity level 0. After movement a second beacon joins it for 20 s with level 1 or 2.
+ * Minor = battery percent (high byte), activity level (low byte).
  */
 #include <math.h>
 #include <zephyr/kernel.h>
@@ -19,7 +20,7 @@
 #define G_PER_LSB 0.000122f /* at +-4 g */
 
 #define SAMPLES_PER_WINDOW 6   /* x 80 ms = about half a second */
-#define HOLD_WINDOWS       6   /* a level stays on air about 3 s, so listeners don't miss it */
+#define MOVE_MS            20000 /* the movement beacon stays on air this long after the last movement */
 #define BATTERY_WINDOWS    22500 /* read the battery about every 3 hours */
 #define IMU_RETRY_WINDOWS  600   /* if the IMU didn't answer, try again about every 5 minutes */
 
@@ -34,7 +35,7 @@ static uint8_t beacon[25] = {
 	0xca, 0x77, 0xa6, 0x00, 0x54, 0x15, 0x4c, 0x15,
 	0x90, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
 	0x2a, 0x12, /* major: 10770 */
-	0x00, 0x00, /* minor: battery percent, activity level */
+	0x00, 0x00, /* minor: battery percent, activity level; filled in by send() */
 	0xc5,
 };
 #define MINOR_MSB 22
@@ -44,6 +45,14 @@ static const struct bt_data ad[] = {
 	BT_DATA_BYTES(BT_DATA_FLAGS, BT_LE_AD_GENERAL | BT_LE_AD_NO_BREDR),
 	BT_DATA(BT_DATA_MANUFACTURER_DATA, beacon, sizeof(beacon)),
 };
+
+/* Load one beacon with its minor. The controller keeps its own copy of the payload. */
+static int send(struct bt_le_ext_adv *adv, uint8_t pct, uint8_t level)
+{
+	beacon[MINOR_MSB] = pct;
+	beacon[MINOR_LSB] = level;
+	return bt_le_ext_adv_set_data(adv, ad, ARRAY_SIZE(ad), NULL, 0);
+}
 
 static bool imu_init(void)
 {
@@ -108,10 +117,21 @@ static int battery_mv(void)
 
 int main(void)
 {
+	/* 800 x 0.625 ms = 500 ms advertising interval for both beacons.
+	 * USE_IDENTITY keeps the address fixed, which is what trackers match on.
+	 */
+	const struct bt_le_adv_param *param =
+		BT_LE_ADV_PARAM(BT_LE_ADV_OPT_USE_IDENTITY, 800, 800, NULL);
+	struct bt_le_ext_adv *rest, *move;
 	bt_addr_le_t addr;
 	size_t count = 1;
 	char mac[BT_ADDR_LE_STR_LEN];
-	uint8_t pct = 0, level = 0, hold = 0;
+	uint8_t pct = 0;
+	uint8_t rest_pct = 0;                   /* what the resting beacon carries */
+	uint8_t move_pct = 0, move_level = 0;   /* what the movement beacon carries */
+	uint8_t burst = 0;                      /* highest level in the current burst; 0 = resting */
+	int64_t burst_end = 0;
+	bool moving = false;                    /* movement beacon on air */
 	bool imu_ok;
 
 	k_msleep(50); /* IMU boots after its power switch turns on */
@@ -119,12 +139,11 @@ int main(void)
 	printk("IMU: %s\n", imu_ok ? "ok" : "no answer, advertising without activity levels");
 	adc_channel_setup_dt(&vbat);
 
-	/* 800 x 0.625 ms = 500 ms advertising interval.
-	 * USE_IDENTITY keeps the address fixed, which is what trackers match on.
-	 */
 	if (bt_enable(NULL) ||
-	    bt_le_adv_start(BT_LE_ADV_PARAM(BT_LE_ADV_OPT_USE_IDENTITY, 800, 800, NULL),
-			    ad, ARRAY_SIZE(ad), NULL, 0)) {
+	    bt_le_ext_adv_create(param, NULL, &rest) ||
+	    bt_le_ext_adv_create(param, NULL, &move) ||
+	    send(rest, 0, 0) ||
+	    bt_le_ext_adv_start(rest, BT_LE_EXT_ADV_START_DEFAULT)) {
 		printk("BLE: failed to start advertising\n");
 		return 0;
 	}
@@ -158,25 +177,28 @@ int main(void)
 		/* Holy-IoT levels: 0 below 168 mg (5 x 33.6), 1 below 1680 mg (5 x 336), else 2 */
 		uint8_t now = peak < 0.168f ? 0 : peak < 1.68f ? 1 : 2;
 
-		if (now >= level || hold == 0) {
-			level = now;
-			hold = HOLD_WINDOWS;
-		} else {
-			hold--;
+		if (now > 0) {
+			burst = MAX(burst, now);
+			burst_end = k_uptime_get() + MOVE_MS;
+		} else if (burst && k_uptime_get() >= burst_end) {
+			burst = 0;
 		}
 
-		if (level != beacon[MINOR_LSB] || pct != beacon[MINOR_MSB]) {
-			uint8_t old_pct = beacon[MINOR_MSB], old_level = beacon[MINOR_LSB];
-
-			beacon[MINOR_MSB] = pct;
-			beacon[MINOR_LSB] = level;
-			if (bt_le_adv_update_data(ad, ARRAY_SIZE(ad), NULL, 0)) {
-				/* put the old values back so the next window tries again */
-				beacon[MINOR_MSB] = old_pct;
-				beacon[MINOR_LSB] = old_level;
-			} else {
-				printk("minor %u (battery %u%%, level %u)\n", pct << 8 | level, pct, level);
-			}
+		/* A failed update leaves the old values in place, so the next window tries again. */
+		if (pct != rest_pct && send(rest, pct, 0) == 0) {
+			rest_pct = pct;
+		}
+		if (burst && (burst != move_level || pct != move_pct) && send(move, pct, burst) == 0) {
+			move_level = burst;
+			move_pct = pct;
+		}
+		if (burst && !moving && move_level == burst &&
+		    bt_le_ext_adv_start(move, BT_LE_EXT_ADV_START_DEFAULT) == 0) {
+			moving = true;
+			printk("moving: minor %u (battery %u%%, level %u)\n", pct << 8 | burst, pct, burst);
+		} else if (!burst && moving && bt_le_ext_adv_stop(move) == 0) {
+			moving = false;
+			printk("resting\n");
 		}
 	}
 }
