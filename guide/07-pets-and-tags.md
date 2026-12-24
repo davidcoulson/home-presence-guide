@@ -42,7 +42,7 @@
 
 About 3 months, whichever battery you use. A rechargeable LIR2050 lasts about as long as a CR2032 coin cell, but you recharge it instead of throwing it away. Sextant shows the battery level of tags that report it, the Holy-IoT among them (at least one listener has to scan actively to pick it up). For other tags you can point Sextant at a battery sensor if one exists.
 
-Want a tag you charge over USB instead? There's an early, build-it-yourself [rechargeable tag](../rechargeable-tag/README.md). It's an advanced build.
+Want a tag you charge over USB instead? There's an early, build-it-yourself [rechargeable tag](https://github.com/davidcoulson/ble-pet-tag). It's an advanced build.
 
 ### Resting or moving
 
