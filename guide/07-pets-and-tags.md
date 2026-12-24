@@ -42,6 +42,8 @@
 
 About 3 months, whichever battery you use. A rechargeable LIR2050 lasts about as long as a CR2032 coin cell, but you recharge it instead of throwing it away. Sextant shows the battery level of tags that report it, the Holy-IoT among them (at least one listener has to scan actively to pick it up). For other tags you can point Sextant at a battery sensor if one exists.
 
+Want a tag you charge over USB instead? There's an early, build-it-yourself [rechargeable tag](https://github.com/davidcoulson/ble-pet-tag). It's an advanced build.
+
 ### Resting or moving
 
 A Holy-IoT tag has a motion sensor, and Sextant can use it. Set the tag (in Holy-IoT's own app) to send a different signal when it's shaken, and Sextant then knows whether your pet is resting or moving. A resting pet is kept in her room instead of being moved by a weak signal from next door. Her card shows a moon while she rests. You can use "resting" and "moving" in automations too.
